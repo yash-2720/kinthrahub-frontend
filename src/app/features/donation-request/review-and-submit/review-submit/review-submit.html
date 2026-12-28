@@ -115,6 +115,7 @@
 
               Edit
             </button>
+            &nbsp; &nbsp;
 
             <button
               mat-stroked-button
@@ -150,7 +151,7 @@
 
               Previous
             </button>
-            <!-- 
+            <!--
 
             <button
               mat-raised-button
@@ -194,10 +195,10 @@
                 <span>Submitting...</span>
               } @else {
                 <!-- ngProjectAs ensures Angular knows this block contains the icon slot -->
-                <ng-container ngProjectAs="mat-icon">
+                <span class="submit-button-content">
                   <mat-icon>send</mat-icon>
                   <span>Submit Donation</span>
-                </ng-container>
+                </span>
               }
             </button>
           </div>

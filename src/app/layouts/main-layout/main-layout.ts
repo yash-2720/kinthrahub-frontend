@@ -42,8 +42,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { RouterOutlet, RouterLink,  Router } from '@angular/router';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { TokenService } from '../../core/services/token.service';
+import { AuthenticationService } from '../../core/services/authentication.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -60,13 +61,21 @@ import { TokenService } from '../../core/services/token.service';
   styleUrl: './main-layout.css',
 })
 export class MainLayout implements OnInit {
-  constructor(private tokenService: TokenService, private router : Router) {}
+  constructor(
+    private tokenService: TokenService,
+    private router: Router,
+    private authenticationService: AuthenticationService,
+  ) {}
   isExpanded = true;
 
   role: string | null = null;
+  userName: string | null = null;
+  name: String | null = null;
 
   ngOnInit(): void {
     this.role = this.tokenService.getRole();
+    this.userName = this.tokenService.getUsername();
+    this.name = this.tokenService.getName();
     console.log('Current Role:', this.role);
   }
   toggleSideNav(): void {
@@ -91,8 +100,16 @@ export class MainLayout implements OnInit {
     return this.role === 'ROLE_PAYROLL_ADMIN';
   }
 
-  logout():void{
-    this.tokenService.removeToken();
-    this.router.navigate(['/login']);
+  logout(): void {
+    this.authenticationService.logout().subscribe({
+      next: () => {
+        this.tokenService.removeToken();
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.tokenService.removeToken();
+        this.router.navigate(['/login']);
+      },
+    });
   }
 }

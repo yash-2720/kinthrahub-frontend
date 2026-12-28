@@ -15,4 +15,8 @@ export class AuthenticationService {
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${environment.apiUrl}/authentication/login`, request);
   }
+
+  logout(): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/authentication/logout`, {});
+  }
 }

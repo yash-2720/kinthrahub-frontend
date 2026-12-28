@@ -4,12 +4,8 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class TokenService {
-
-
-  saveToken(token  : string): void {
-
+  saveToken(token: string): void {
     sessionStorage.setItem('token', token);
-
   }
 
   getToken(): string | null {
@@ -20,12 +16,11 @@ export class TokenService {
     sessionStorage.removeItem('token');
   }
 
-  isLoggedIn() : boolean{
+  isLoggedIn(): boolean {
     return this.getToken() !== null;
   }
 
-    getRole(): string | null {
-
+  getRole(): string | null {
     const token = this.getToken();
 
     if (!token) {
@@ -33,17 +28,52 @@ export class TokenService {
     }
 
     try {
-
       const payload = token.split('.')[1];
 
       const decodedPayload = JSON.parse(atob(payload));
 
       return decodedPayload.role ?? null;
-
     } catch (error) {
-
       console.error('Unable to decode JWT:', error);
 
+      return null;
+    }
+  }
+
+  getUsername(): string | null {
+    const token = this.getToken();
+
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload = token.split('.')[1];
+
+      const decodedPayload = JSON.parse(atob(payload));
+
+      return decodedPayload.sub ?? null;
+    } catch (error) {
+      console.error('Unable to decode JWT:', error);
+
+      return null;
+    }
+  }
+
+  getName(): string | null {
+    const token = this.getToken();
+
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload = token.split('.')[1];
+      const decodedPayload = JSON.parse(atob(payload));
+
+      return decodedPayload.name ?? null;
+    } catch (error) {
+      console.error('Unable to decode JWT:', error);
       return null;
     }
   }

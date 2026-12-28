@@ -28,7 +28,7 @@ import { SnackbarService } from '../../../shared/services/snackbar.service';
 export class Login {
   loginForm: FormGroup;
 
-  errorMessage: String = '';
+  errorMessage: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -59,7 +59,7 @@ export class Login {
         this.redirectToDashboard();
       },
       error: (error) => {
-        this.errorMessage = 'Incorrect Credentials';
+        this.errorMessage = error.error?.message || 'Login Failed Please try again';
         this.cdr.detectChanges();
         // this.snackbar.error(
         //   error ? error.message : 'Login failed. Please check your credentials and try again.',
